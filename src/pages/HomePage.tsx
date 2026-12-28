@@ -6,7 +6,7 @@ import TestimonialPaperCarousel from "@/components/sections/testimonial/Testimon
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
-import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
+import PixelLoader from "@/components/showcase/PixelLoader";
 
 export default function HomePage() {
   return (
@@ -15,11 +15,7 @@ export default function HomePage() {
         variant="orbit"
       />
 
-      <LoaderParticleCount
-        brand="Jarvis"
-        label="Neural signals active"
-        introDelay={1.4}
-      />
+      <PixelLoader />
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift

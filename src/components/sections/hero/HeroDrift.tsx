@@ -1,4 +1,5 @@
 import BlurReveal from "@/components/kit/BlurReveal";
+import FluidPanel from "@/components/kit/FluidPanel";
 import StarButton from "@/components/kit/StarButton";
 
 type HeroDriftProps = {
@@ -21,7 +22,11 @@ export default function HeroDrift({
   className,
 }: HeroDriftProps) {
   return (
-    <section aria-label="Introduction" data-drift="hero" className={`relative h-svh min-h-[40rem] overflow-x-clip ${className ?? ""}`}>
+    <section aria-label="Introduction" data-drift="hero" className={`relative isolate h-svh min-h-[40rem] overflow-x-clip ${className ?? ""}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_72%,transparent_100%)]">
+        <FluidPanel followPointer seed={1} speed={1} lift={-0.25} className="h-full w-full" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--background)_45%,transparent)_0%,color-mix(in_srgb,var(--background)_16%,transparent)_42%,color-mix(in_srgb,var(--background)_75%,transparent)_100%)]" />
+      </div>
       <div className="mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[15svh]">
         <BlurReveal as="h1" words={title} delay={introDelay} className="max-w-[11ch] text-balance text-[length:var(--text-display)]" />
         <div className="flex-1" />

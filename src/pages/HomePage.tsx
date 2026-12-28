@@ -1,4 +1,5 @@
-import HeroDrift from "@/components/sections/hero/HeroDrift";
+import { useCallback, useRef } from "react";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import MetricsLiveReadout from "@/components/sections/metrics/MetricsLiveReadout";
@@ -8,17 +9,30 @@ import ContactInlineField from "@/components/sections/contact/ContactInlineField
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import PixelLoader from "@/components/showcase/PixelLoader";
 
+const HERO_SCREENS = [
+  "https://img.b2bpic.net/free-photo/business-graphs-figures-laptop-left-open-desk-empty-office_482257-84546.jpg",
+  "https://img.b2bpic.net/free-photo/close-up-laptop-running-data-insights-empty-dark-office-late-night_482257-130090.jpg",
+  "https://img.b2bpic.net/free-photo/four-displays-presenting-financial-data-stock-market-broker-home_482257-29617.jpg",
+];
+
 export default function HomePage() {
+  const loaderDoneRef = useRef(false);
+  const handleLoaderComplete = useCallback(() => {
+    loaderDoneRef.current = true;
+  }, []);
+  const canStartTitle = useCallback(() => loaderDoneRef.current, []);
+
   return (
     <>
       <ParticleDriftStage
         variant="orbit"
       />
 
-      <PixelLoader />
+      <PixelLoader onComplete={handleLoaderComplete} />
 
-      <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
-        <HeroDrift
+      <div id="home" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="home">
+        <ScreenWellHero
+          screens={HERO_SCREENS}
           title="Autonomous AI Trading Agent"
           description="The next generation of autonomous trading agents. Leverage AI-driven insights to optimize your market performance with speed, precision, and zero hesitation."
           tags={[
@@ -31,6 +45,7 @@ export default function HomePage() {
             href: "#contact"
           }}
           introDelay={1.4}
+          canStart={canStartTitle}
         />
       </div>
 

@@ -5,9 +5,43 @@ import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards"
 import MetricsLiveReadout from "@/components/sections/metrics/MetricsLiveReadout";
 import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
+import GlobeLocation from "@/components/showcase/GlobeLocation";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import PixelLoader from "@/components/showcase/PixelLoader";
+
+const GLOBAL_HUBS = [
+  {
+    lat: 40.7128,
+    lng: -74.006,
+    label: "Americas",
+    title: "New York",
+    rows: [
+      { label: "Session", value: "EST (UTC-5)" },
+      { label: "Coords", value: "40.71° N, 74.01° W" },
+    ],
+  },
+  {
+    lat: 51.5074,
+    lng: -0.1278,
+    label: "Europe",
+    title: "London",
+    rows: [
+      { label: "Session", value: "GMT (UTC+0)" },
+      { label: "Coords", value: "51.51° N, 0.13° W" },
+    ],
+  },
+  {
+    lat: 1.3521,
+    lng: 103.8198,
+    label: "Asia-Pacific",
+    title: "Singapore",
+    rows: [
+      { label: "Session", value: "SGT (UTC+8)" },
+      { label: "Coords", value: "1.35° N, 103.82° E" },
+    ],
+  },
+];
 
 const HERO_SCREENS = [
   "https://img.b2bpic.net/free-photo/business-graphs-figures-laptop-left-open-desk-empty-office_482257-84546.jpg",
@@ -177,6 +211,16 @@ export default function HomePage() {
               description: "Jarvis enforces a 99.9% risk mitigation target by adhering to strict user-defined parameters and asset allocation limits."
             }
           ]}
+        />
+      </div>
+
+      <div id="locations" data-webild-section="GlobeLocation" data-webild-section-id="GlobeLocation-1" data-section="locations">
+        <GlobeLocation
+          tag="Global Coverage"
+          title="Market Hubs"
+          locations={GLOBAL_HUBS}
+          linkLabel="Open in Maps"
+          ariaLabel="Global market hubs"
         />
       </div>
 

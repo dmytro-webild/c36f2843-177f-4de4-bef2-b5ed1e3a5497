@@ -8,6 +8,7 @@ import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
 import GrainTitle from "@/components/kit/GrainTitle";
+import SoundRing from "@/components/kit/SoundRing";
 import BlurReveal from "@/components/kit/BlurReveal";
 import StarButton from "@/components/kit/StarButton";
 
@@ -490,21 +491,30 @@ ${waveGlsl}`)
           <div className="pointer-events-none absolute inset-0 z-20">
             <GrainTitle titleRef={titleRef} text={title} canStart={canStart} />
           </div>
-          <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col items-center gap-6">
-            <h1
-              ref={titleRef}
-              className={cn(
-                "max-w-[12ch] text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-display)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground [filter:drop-shadow(0_10px_40px_color-mix(in_srgb,var(--background)_80%,transparent))]",
-                titleClassName,
-              )}
-            >
-              {title}
-            </h1>
+          <div className="relative mx-auto flex w-[var(--container)] flex-col items-center gap-6">
+            <div className="relative flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 z-0 aspect-square w-[min(126vw,96svh,60rem)] -translate-x-1/2 -translate-y-1/2"
+              >
+                <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_50%,var(--background)_0%,var(--background)_48%,color-mix(in_srgb,var(--background)_84%,transparent)_62%,transparent_80%)]" />
+                <SoundRing className="pointer-events-none absolute inset-0 mix-blend-screen" />
+              </div>
+              <h1
+                ref={titleRef}
+                className={cn(
+                  "relative z-10 max-w-[12ch] text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-display)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-foreground [filter:drop-shadow(0_10px_40px_color-mix(in_srgb,var(--background)_80%,transparent))]",
+                  titleClassName,
+                )}
+              >
+                {title}
+              </h1>
+            </div>
             {description && (
               <BlurReveal
                 as="p"
                 delay={introDelay + 0.15}
-                className="max-w-[26rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] text-muted-foreground"
+                className="relative z-10 max-w-[26rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em] text-muted-foreground"
               >
                 {description}
               </BlurReveal>
@@ -512,7 +522,7 @@ ${waveGlsl}`)
             {(primaryButton || secondaryButton) && (
               <BlurReveal
                 delay={introDelay + 0.35}
-                className="pointer-events-auto flex w-full flex-col items-center justify-center gap-1.5 sm:w-auto sm:flex-row"
+                className="pointer-events-auto relative z-10 flex w-full flex-col items-center justify-center gap-1.5 sm:w-auto sm:flex-row"
               >
                 {secondaryButton && (
                   <a href={secondaryButton.href} className="btn-secondary">
